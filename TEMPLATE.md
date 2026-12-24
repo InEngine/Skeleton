@@ -52,6 +52,7 @@ php ./configure.php -n \
 13. AI agents: keep `AGENTS.md`, `.ai/guidelines/`, and `resources/boost/guidelines` aligned with author rules (Laravel Boost Step 8b).
 14. Boost files describe the module itself, are true to the code, and change together with it. `inengine/modulus` shows them to assistants through its Boost tool `inengine-modules`.
 15. AI hooks (optional): override `modulusBoostTools()` for MCP tools of developers (Laravel Boost) and `modulusAppTools()` for read-only looks at the running site (`inengine/ai-connector`). Class names only; numbers instead of names of people; no secrets; no `laravel/mcp` requirement. See "AI hooks" in the guideline of `inengine/modulus`.
+16. A module knows no system that uses it: no names, words, roles or `App\` classes of one (`tests/AgnosticTest.php`). Offer config, contracts, events and hooks. What one system needs goes into an integrator module of that system. See "Agnostic modules, integrator modules" in the guideline of `inengine/modulus`.
 
 ## Assets after configure
 

@@ -15,3 +15,4 @@ This repository is a **GitHub template only** — never `composer require` it; n
 - When changing lifecycle/publish/seed/deps/integration conventions, update `README.md`, `TEMPLATE.md`, `resources/*.md`, and `CHANGELOG.md`.
 - Prefer PHPDoc over inline comments.
 - Feature package names must be `inengine/{feature}`, never `inengine/modulus-*`.
+- Keep the module agnostic: nothing of one system in it. That goes into an integrator module of the system.
