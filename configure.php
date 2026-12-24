@@ -906,7 +906,7 @@ foreach ($files as $file) {
         str_contains($file, normalizePath('src/SkeletonServiceProvider.php')) => rename($file, normalizePath('./src/'.$className.'ServiceProvider.php')),
         str_contains($file, normalizePath('src/Facades/Skeleton.php')) => rename($file, normalizePath('./src/Facades/'.$className.'.php')),
         str_contains($file, normalizePath('src/Commands/SkeletonCommand.php')) => rename($file, normalizePath('./src/Commands/'.$className.'Command.php')),
-        str_contains($file, normalizePath('database/migrations/create_skeleton_table.php.stub')) => rename($file, normalizePath('./database/migrations/create_'.title_snake($packageSlugWithoutPrefix).'_table.php.stub')),
+        str_contains($file, normalizePath('database/migrations/create_skeleton_table.php')) => rename($file, normalizePath('./database/migrations/create_'.title_snake($packageSlugWithoutPrefix).'_table.php')),
         str_contains($file, normalizePath('config/skeleton.php')) => rename($file, normalizePath('./config/'.$packageSlugWithoutPrefix.'.php')),
         str_contains($file, normalizePath('resources/dist/css/skeleton.css')) => rename($file, normalizePath('./resources/dist/css/'.$packageSlugWithoutPrefix.'.css')),
         str_contains($file, normalizePath('resources/dist/js/skeleton.js')) => rename($file, normalizePath('./resources/dist/js/'.$packageSlugWithoutPrefix.'.js')),

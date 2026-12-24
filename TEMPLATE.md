@@ -28,6 +28,10 @@ php ./configure.php -n \
 
 3. Confirm the provider extends `InEngine\Modulus\ModuleServiceProvider` and `modulusPackageName()` returns `inengine/{feature}`.
 4. Fill `src/Capabilities/ModuleCapabilityDescriptor.php` for `modulus-inspect`.
+5. Rewrite the Boost files so they describe the new module and not this template:
+   - `resources/boost/guidelines/core.blade.php`: purpose, what to call, config and `.env`, routes, components, commands, extension points, what not to do.
+   - Rename `resources/boost/skills/modulus-feature-modules` to `resources/boost/skills/inengine-{feature}`, set the same `name` in `SKILL.md`, and write a short how-to with working examples.
+   - `configure.php` replaces the names in these files, but it does not rewrite the text or rename the folder.
 
 `configure.php` deletes itself and this file when configuration finishes. The **resulting** feature package is what you version, require, and (optionally) publish to Packagist.
 
@@ -46,6 +50,9 @@ php ./configure.php -n \
 11. Composer `require` is the hard dependency graph (Step 7). Modulus modules among requires must be enabled before this module can enable; non-Modulus packages need only be installed and keep **normal Laravel discovery / publish**. Optionally **reach down** from `bootstrapNonModulusDependencies()` when this module must also ensure config, UI **`resources/dist` → `public/vendor/{name}`**, or migrations — see `resources/DEPENDENCIES.md`.
 12. Cross-module integration (Step 8): listen to Modulus lifecycle events; dispatch domain events normally; publish contracts + DTOs and bind in the container — see `resources/INTEGRATION.md` (`src/Contracts`, `src/DataTransferObjects`, `src/Events`).
 13. AI agents: keep `AGENTS.md`, `.ai/guidelines/`, and `resources/boost/guidelines` aligned with author rules (Laravel Boost Step 8b).
+14. Boost files describe the module itself, are true to the code, and change together with it. `inengine/modulus` shows them to assistants through its Boost tool `inengine-modules`.
+15. AI hooks (optional): override `modulusBoostTools()` for MCP tools of developers (Laravel Boost) and `modulusAppTools()` for read-only looks at the running site (`inengine/ai-connector`). Class names only; numbers instead of names of people; no secrets; no `laravel/mcp` requirement. See "AI hooks" in the guideline of `inengine/modulus`.
+16. A module knows no system that uses it: no names, words, roles or `App\` classes of one (`tests/AgnosticTest.php`). Offer config, contracts, events and hooks. What one system needs goes into an integrator module of that system. See "Agnostic modules, integrator modules" in the guideline of `inengine/modulus`.
 
 ## Assets after configure
 
