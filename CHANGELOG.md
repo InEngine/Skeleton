@@ -4,6 +4,12 @@ All notable changes to `module-skeleton` will be documented in this file.
 
 ## Unreleased
 
+### Added
+
+* The template migration ends in `.php` and not in `.php.stub`. Modulus runs only the first when a module is enabled
+- Guideline and `TEMPLATE.md`: a new module rewrites its Boost guideline and skill to describe itself; the AI hooks `modulusBoostTools()` and `modulusAppTools()`
+- `resources/EXTENSIONS.md`: companion pattern using Modulus `ModuleExtensionGate` (macros / `resolveRelationUsing` without hub traits); pointer from `SkeletonServiceProvider`
+
 - Public GitHub template prep (not Packagist); README/TEMPLATE credit Spatie [package-skeleton-laravel](https://github.com/spatie/package-skeleton-laravel)
 
 ### Step 9 alignment
